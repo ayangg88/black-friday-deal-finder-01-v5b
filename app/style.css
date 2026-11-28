@@ -1,0 +1,172 @@
+/* DealLedger Noir — dark editorial board.
+   Charcoal paper, amber/gold ink, near-white body text. No images,
+   no webfonts, no framework: colour, type scale and spacing do the work. */
+
+* { box-sizing: border-box; }
+:root {
+  --ink: #f4efe6;          /* body text: warm near-white, always readable */
+  --ink-dim: #d8d2c4;      /* secondary text: still light on charcoal */
+  --paper: #141210;
+  --panel: #1e1b17;
+  --panel-2: #26221d;
+  --line: #3a332a;
+  --gold: #f2b234;
+  --gold-deep: #d18f0e;
+  --green: #7fd08a;
+  --red: #ff8a7a;
+  --blue: #9ecbff;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; line-height: 1.55;
+}
+a { color: var(--gold); }
+a:visited { color: #e8a93c; }
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.15; margin: 0; }
+
+/* Masthead */
+.masthead { background: #0c0a08; border-bottom: 3px solid var(--gold); padding: 34px 20px 26px; }
+.masthead-inner { max-width: 1180px; margin: 0 auto; }
+.kicker { margin: 0 0 6px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.masthead h1 { font-size: 54px; letter-spacing: -1px; color: #fff; }
+.masthead h1 span { color: var(--gold); }
+.tagline { max-width: 640px; margin: 10px 0 6px; font-size: 19px; color: var(--ink); }
+.checked-line { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-dim); }
+
+.app { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* Top-10 rail */
+.rail { margin: 26px 0 8px; }
+.rail h2 { font-size: 24px; color: #fff; }
+.rail-note { font-size: 14px; font-weight: 400; color: var(--ink-dim); }
+.rail-row { display: flex; gap: 12px; overflow-x: auto; padding: 14px 2px 10px; scrollbar-width: thin; }
+.rail-item { flex: 0 0 218px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; text-decoration: none; color: var(--ink); display: block; }
+.rail-item:hover { border-color: var(--gold); }
+.rail-rank { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--gold); }
+.rail-pct { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 40px; font-weight: 800; color: var(--gold); line-height: 1.05; }
+.rail-title { display: block; font-weight: 700; font-size: 15px; line-height: 1.3; margin: 4px 0; color: #fff; }
+.rail-price { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; color: var(--ink); }
+.rail-price s { color: var(--ink-dim); }
+.rail-store { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; color: var(--ink-dim); margin-top: 4px; }
+
+/* Controls */
+.controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #0c0a08; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 18px 0 6px; }
+.controls input[type="search"] { flex: 1 1 260px; min-height: 46px; padding: 10px 14px; font-size: 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+.controls input[type="search"]::placeholder { color: #b8b0a0; }
+.controls select { min-height: 46px; padding: 8px 10px; font-size: 15px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+.btn-showdowns { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; background: var(--gold); color: #171204; padding: 12px 16px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
+.btn-showdowns:hover { background: #ffc95c; }
+
+.results-line { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; color: var(--ink-dim); margin: 14px 0; }
+.results-line strong { color: var(--gold); }
+.empty { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; font-size: 18px; }
+
+/* Deal grid + cards: verdict first, discount numeral loud, price clear. */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 14px; display: flex; flex-direction: column; }
+.card:hover { border-color: var(--gold); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-cat { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.badge { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; color: #141210; }
+.badge.v-new-low { background: var(--gold); }
+.badge.v-strong { background: var(--green); }
+.badge.v-good { background: var(--blue); }
+.badge.v-wait { background: #e8e0cf; }
+.badge.v-fake-sale { background: var(--red); }
+.badge.big { font-size: 15px; padding: 7px 14px; }
+.card-title { font-size: 19px; margin: 10px 0 2px; }
+.card-title a { color: #fff; text-decoration: none; }
+.card-title a:hover { color: var(--gold); text-decoration: underline; }
+.card-store { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-dim); }
+.card-deal { display: flex; align-items: baseline; gap: 14px; margin: 12px 0 4px; }
+.pct { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 44px; font-weight: 800; color: var(--gold); line-height: 1; }
+.prices { display: flex; flex-direction: column; }
+.sale { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 800; color: #fff; }
+.was { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-dim); text-decoration: line-through; }
+.card-save { margin: 4px 0 12px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: var(--ink-dim); }
+.card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn-shop { display: inline-block; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 15px; background: var(--gold); color: #171204; padding: 11px 16px; border-radius: 8px; text-decoration: none; }
+.btn-shop:hover { background: #ffc95c; }
+.btn-shop.big { font-size: 18px; padding: 14px 22px; }
+.btn-detail { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; }
+
+/* Category rails */
+.catrail { margin-top: 30px; }
+.catrail h3 { font-size: 20px; color: #fff; margin-bottom: 10px; }
+.catrail-more { font-size: 14px; }
+.catrail-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.mini { flex: 0 0 220px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; text-decoration: none; color: var(--ink); display: block; }
+.mini:hover { border-color: var(--gold); }
+.mini-pct { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 800; color: var(--gold); display: block; }
+.mini-title { display: block; font-weight: 700; font-size: 14.5px; color: #fff; margin: 3px 0; line-height: 1.3; }
+.mini-price { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: var(--ink-dim); }
+.mini-price s { color: var(--ink-dim); }
+
+/* Showdowns: side-by-side price bars */
+.showdowns h2, .detail h2 { font-size: 26px; color: #fff; margin: 18px 0 8px; }
+.showdowns-intro { color: var(--ink-dim); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; }
+.showdown { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+.showdown-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.showdown-head h3 { font-size: 20px; }
+.showdown-head h3 a { color: #fff; text-decoration: none; }
+.showdown-head h3 a:hover { color: var(--gold); }
+.showdown-spread { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--gold); font-weight: 700; }
+.showdown-cat { margin: 4px 0 14px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: var(--ink-dim); }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 76px 92px 74px; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; }
+.bar-row.best .bar-price { color: var(--gold); font-weight: 800; }
+.bar-store { font-weight: 700; color: #fff; }
+.bar-track { height: 16px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--gold); border-radius: 999px; }
+.bar-price { font-weight: 700; text-align: right; }
+.bar-verdict { font-size: 12.5px; color: var(--ink-dim); }
+.bar-link { text-align: right; }
+.bar-best-tag { font-size: 12px; font-weight: 800; color: var(--gold); }
+
+/* Detail page */
+.detail { max-width: 820px; padding-top: 22px; }
+.detail-back { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; margin: 0 0 16px; }
+.detail h1 { font-size: 38px; color: #fff; margin: 12px 0 4px; }
+.detail-store { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 16px; color: var(--ink-dim); margin: 0 0 18px; }
+.detail-prices { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.detail-pct { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 64px; font-weight: 800; color: var(--gold); line-height: 1; }
+.detail-sale { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 44px; font-weight: 800; color: #fff; }
+.detail-was { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 18px; color: var(--ink-dim); text-decoration: line-through; }
+.detail-save { font-size: 19px; margin: 10px 0 20px; }
+.detail-verdict { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 8px; padding: 16px 20px; margin: 0 0 22px; }
+.detail-verdict h2 { margin-top: 0; font-size: 20px; }
+.detail-evidence { color: var(--ink-dim); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; }
+.detail-meta { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-dim); margin: 16px 0 26px; }
+.detail-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; color: var(--ink-dim); }
+.detail-compare .bar-row { grid-template-columns: 130px 1fr 76px 92px 74px 92px; }
+
+.footer { max-width: 1180px; margin: 0 auto; padding: 26px 20px 40px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 14.5px; }
+.footer p { max-width: 760px; }
+
+/* Phone: single column, sticky search, big tap targets. */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .masthead { padding: 24px 16px 20px; }
+  .masthead h1 { font-size: 38px; }
+  .tagline { font-size: 17px; }
+  .app { padding: 0 14px 30px; }
+  .rail h2 { font-size: 21px; }
+  .rail-item { flex-basis: 200px; }
+  .controls { position: sticky; top: 0; flex-direction: column; align-items: stretch; }
+  .controls input[type="search"] { flex: 0 0 auto; }
+  .controls input[type="search"], .controls select, .btn-showdowns { width: 100%; min-height: 48px; text-align: center; }
+  .controls select { text-align: left; }
+  .grid { grid-template-columns: 1fr; }
+  .pct { font-size: 40px; }
+  .detail h1 { font-size: 28px; }
+  .detail-pct { font-size: 52px; }
+  .detail-sale { font-size: 34px; }
+  .bar-row { grid-template-columns: 96px 1fr 64px; grid-auto-rows: auto; row-gap: 2px; }
+  .bar-verdict, .bar-link { display: none; }
+  .detail-compare .bar-row { grid-template-columns: 96px 1fr 64px; }
+  .catrail-row { scrollbar-width: none; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
